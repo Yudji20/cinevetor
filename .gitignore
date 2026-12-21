@@ -1,0 +1,14 @@
+data/
+__pycache__/
+.venv/
+output/
+.env
+.env.*
+*.py[cod]
+# Artefatos da investigação inicial; o repositório publica o motor TMDB.
+comparacao.json
+top10_movielens_1m.csv
+top10_tmdb.csv
+comparar_bases.py
+visualizar_amostras.py
+docs/comparacao-inicial.md
