@@ -8,6 +8,13 @@ sinopses e um mapa interativo do catálogo. A busca considera **sinopse, gênero
 palavras-chave**. Notas e popularidade aparecem como contexto e não ordenam as
 recomendações.
 
+## Demonstração online
+
+**[Abrir o Cinevetor](https://yudji20.github.io/cinevetor/)**
+
+Hospedado no GitHub Pages. A página contém o catálogo e as recomendações
+pré-calculadas; pesquisa, cartões e mapa funcionam diretamente no navegador.
+
 ## O que o projeto faz
 
 - Organiza o catálogo da TMDB em SQLite e seleciona filmes com sinopse usando SQL.
@@ -29,6 +36,7 @@ python -m venv .venv
 .venv/Scripts/python.exe baixar_base.py
 .venv/Scripts/python.exe preparar_modelo.py
 .venv/Scripts/python.exe motor.py
+.venv/Scripts/python.exe montar_site.py
 ```
 
 Abra **`output/cinevetor.html`** no navegador. Pesquise pelo título original de um
@@ -102,10 +110,20 @@ preparar_modelo.py    Download do encoder e registro da revisão
 catalogo.sql         Seleção do catálogo usando SQL
 motor.py             Embeddings, indexação, recomendações e validação
 interface.html       Template da demonstração
+montar_site.py        Geração do site estático para GitHub Pages
 requirements.txt     Dependências do projeto
+docs/index.html      Site público com as recomendações pré-calculadas
 data/                Dados, modelo, cache e bancos locais (ignorado pelo Git)
 output/              HTML e resultados gerados (ignorado pelo Git)
 ```
+
+## Atualizar o site
+
+Depois de alterar o template ou gerar novas recomendações, execute
+`python montar_site.py` e envie `docs/index.html` e `docs/.nojekyll` ao GitHub.
+O GitHub Pages publica a pasta `/docs` da branch `codex/cinevetor`.
+Somente o catálogo usado na demonstração e os resultados derivados estão no
+site; os bancos, os vetores completos e os pesos do modelo permanecem locais.
 
 ## Limitações
 
@@ -125,6 +143,6 @@ output/              HTML e resultados gerados (ignorado pelo Git)
 - Modelo: [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
 - Banco vetorial: [Chroma](https://docs.trychroma.com/docs/collections/configure).
 
-Este repositório contém código e instruções. Os dados, os pesos do modelo e os
-artefatos gerados são baixados ou produzidos localmente. Consulte as condições
-de uso das fontes para reutilizar ou redistribuir esses materiais.
+Este repositório contém código, instruções e a demonstração estática. O ZIP
+original, os pesos do modelo e os bancos são baixados ou produzidos localmente.
+Consulte as condições de uso das fontes para reutilizar ou redistribuir esses materiais.

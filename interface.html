@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cinevetor — um filme leva a outro</title>
+<meta name="description" content="Encontre filmes semelhantes aos seus favoritos. Explore 4.799 histórias, recomendações por conteúdo e um mapa interativo de cinema.">
+<meta name="theme-color" content="#101516">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cinevetor — um filme leva a outro">
+<meta property="og:description" content="Escolha um filme e descubra cinco histórias semelhantes. Um projeto de SQL, Python e inteligência artificial aplicada a cinema.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101516'/%3E%3Cpath d='M43 19a18 18 0 1 0 0 26' fill='none' stroke='%23dfb581' stroke-width='7'/%3E%3Ccircle cx='43' cy='19' r='5' fill='%239dbdb0'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#101516;--panel:#192122;--muted:#a4b2ad;--ink:#eef2e9;--accent:#dfb581;--line:#34413d;--mint:#9dbdb0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:28px 44px 48px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a{color:var(--accent)}
@@ -14,13 +20,14 @@ nav{display:flex;align-items:center;justify-content:space-between;border-bottom:
 @media(max-width:400px){.cards{grid-template-columns:1fr}.card h3{min-height:0}.map-panel{padding:16px}}
 </style>
 <main>
+<noscript>Ative o JavaScript no navegador para pesquisar filmes e visualizar as recomendações.</noscript>
 <nav><div class="brand">cine<span>vetor</span> <span aria-hidden="true">↗</span></div><div class="edition">Cinema, conexões e descobertas</div></nav>
 <header><div><p class="eyebrow">Um filme leva a outro</p><h1>Encontre sua próxima<br>boa história.</h1></div><p>Comece por um filme de que você gosta.<br>Explore histórias que têm algo em comum.</p></header>
 <div class="search"><label for="search">Qual filme será o ponto de partida?</label><div class="input-row"><span aria-hidden="true">⌕</span><input id="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches" placeholder="Buscar pelo título original…"></div><div id="matches" role="listbox" hidden></div></div>
 <section class="stage" aria-label="Filme selecionado e mapa de similaridade"><article class="chosen" id="chosen"></article><div class="map-panel"><div class="map-head"><p class="section-label">Um universo de histórias</p><span class="map-count" id="map-count"></span></div><canvas id="map" role="img" aria-label="Projeção em duas dimensões do catálogo, com o filme escolhido e cinco recomendações destacados"></canvas><div id="tooltip" hidden></div><p class="map-caption">Cada ponto é um filme. Clique para explorar.<br>Projeção ilustrativa em 2D; a busca usa os vetores completos.</p><div class="legend"><span><i class="dot gold"></i>Seu filme</span><span><i class="dot mint"></i>Recomendações</span><span><i class="dot"></i>Catálogo</span></div></div></section>
 <section aria-labelledby="results-title"><div class="results-heading"><h2 id="results-title">Cinco caminhos para continuar</h2><p>Ordenados pela similaridade de conteúdo.</p></div><div class="cards" id="cards" aria-live="polite"></div></section>
 <details class="method"><summary>Como essas conexões são encontradas?</summary><p>Sinopse, gêneros e palavras-chave de cada filme são transformados em um vetor pelo modelo all-MiniLM-L6-v2. O Chroma encontra os cinco vizinhos mais próximos usando distância de cosseno. A pontuação exibida é a similaridade de cosseno, de −1 a 1; ela não representa uma probabilidade de você gostar do filme. Notas e popularidade não entram nessa ordenação.</p><p>O mapa é uma projeção PCA em duas dimensões, usada para ilustrar o catálogo. A busca usa os vetores completos de <span id="dimensions"></span> dimensões; distâncias no desenho podem diferir da similaridade real. Os gêneros e termos em comum nos cartões são comparações dos metadados, e não uma explicação causal do modelo. As sinopses são exibidas no idioma original da base.</p><p id="coverage"></p></details>
-<footer><span>Projeto de estudo · Recomendação por conteúdo</span><span>Dados: <a href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata" target="_blank" rel="noopener noreferrer">TMDB 5000 / Kaggle</a> · Catálogo histórico da base</span></footer>
+<footer><span>Projeto de estudo · Recomendação por conteúdo · <a href="https://github.com/Yudji20/cinevetor" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a></span><span>Dados: <a href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata" target="_blank" rel="noopener noreferrer">TMDB 5000 / Kaggle</a> · Catálogo histórico da base</span></footer>
 </main>
 <script type="application/json" id="catalog-data">__CATALOG_DATA__</script>
 <script>
